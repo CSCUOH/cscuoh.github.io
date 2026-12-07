@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cscuoh.github.io/sitemap.xml

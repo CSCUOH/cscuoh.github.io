@@ -1,0 +1,6 @@
+# نادي الأمن السيبراني — جامعة حائل
+# للإبلاغ عن أي ثغرة أمنية في هذا الموقع، يرجى التواصل عبر البريد أدناه.
+Contact: mailto:s202402540@uoh.edu.sa
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: ar, en
+Canonical: https://cscuoh.github.io/.well-known/security.txt

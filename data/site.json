@@ -1,0 +1,127 @@
+{
+  "links": {
+    "discord": "https://discord.gg/8yG37MF6S",
+    "email": "s202402540@uoh.edu.sa"
+  },
+  "stats": {
+    "members": 194,
+    "teams": 3,
+    "leaders": 12
+  },
+  "teamYear": "2026/2027",
+  "team": [
+    {
+      "id": "core",
+      "en": "CyberCore",
+      "ar": "قيادة النادي",
+      "members": [
+        {
+          "name": "عبدالعزيز الضمادي",
+          "role": "الرئيس"
+        },
+        {
+          "name": "رعد المقرن",
+          "role": "القائد التنفيذي"
+        },
+        {
+          "name": "رسيل العنزي",
+          "role": "مساعد القائد التنفيذي"
+        },
+        {
+          "name": "تركي السلامة",
+          "role": "قائد التحليل وقياس الأداء"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "en": "CyberMedia",
+      "ar": "فريق الإعلام",
+      "members": [
+        {
+          "name": "ناصر الشمري",
+          "role": "قائد الإعلام"
+        },
+        {
+          "name": "البندري السرباتي",
+          "role": "مساعد قائد الإعلام للتصميم"
+        },
+        {
+          "name": "هيام العنزي",
+          "role": "مساعدة قائد الإعلام للمحتوى"
+        },
+        {
+          "name": "سارة العفنان",
+          "role": "مساعدة قائد الإعلام"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "en": "CyberEvents",
+      "ar": "فريق الفعاليات والمسابقات",
+      "members": [
+        {
+          "name": "سعود الرشيدي",
+          "role": "قائد الفعاليات"
+        },
+        {
+          "name": "معتز العنزي",
+          "role": "مساعد قائد الفعاليات"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "en": "CyberProjects",
+      "ar": "فريق المشاريع",
+      "members": [
+        {
+          "name": "نواف العنزي",
+          "role": "قائد المشاريع"
+        },
+        {
+          "name": "جمان الهذيلي",
+          "role": "مساعدة قائد المشاريع"
+        }
+      ]
+    }
+  ],
+  "social": [
+    {
+      "name": "Discord",
+      "url": "https://discord.gg/8yG37MF6S",
+      "icon": "discord"
+    },
+    {
+      "name": "X",
+      "url": "https://twitter.com/csc_uoh",
+      "icon": "x"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/cscuoh/",
+      "icon": "instagram"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/csc-university-of-hail-523777261",
+      "icon": "linkedin"
+    },
+    {
+      "name": "Telegram",
+      "url": "https://t.me/cscuoh",
+      "icon": "telegram"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@CSCUOH",
+      "icon": "youtube"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@cscuoh",
+      "icon": "tiktok"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local / secrets (لا ترفع أي أسرار)
+.env
+.env.*
+*.pem
+*.key
+
+# Tooling output
+node_modules/
+lighthouse-*.html
+lighthouse-*.json
+_site/
+
+# Local tooling
+.claude/
