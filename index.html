@@ -126,8 +126,10 @@
             <span class="stat-label">فرق عمل</span>
           </li>
           <li class="stat">
-            <svg class="stat-icon" aria-hidden="true" focusable="false"><use href="#icon-handshake"></use></svg>
-            <span class="stat-label">شراكات وتعاونات</span>
+            <a class="stat-link" href="#partners">
+              <svg class="stat-icon" aria-hidden="true" focusable="false"><use href="#icon-handshake"></use></svg>
+              <span class="stat-label">شراكات وتعاونات</span>
+            </a>
           </li>
         </ul>
       </div>
@@ -174,6 +176,17 @@
       </div>
     </section>
 
+    <!-- الشراكات (المحتوى من data/site.json) -->
+    <section id="partners" class="section section-partners" aria-labelledby="partners-title">
+      <div class="container">
+        <p class="eyebrow mono" dir="ltr">// partners</p>
+        <h2 id="partners-title">شراكات وتعاونات</h2>
+        <p class="section-lead">نبني شراكات مع جهات متخصصة لنقرّب أعضاء النادي من عالم الاحتراف في الأمن السيبراني.</p>
+        <div class="partners-list" id="partners-list"></div>
+        <noscript><p>يتطلب عرض الشراكات تفعيل JavaScript.</p></noscript>
+      </div>
+    </section>
+
     <!-- الفريق القيادي -->
     <section id="team" class="section section-alt" aria-labelledby="team-title">
       <div class="container">
@@ -215,6 +228,7 @@
         <h2 class="footer-title">عن النادي</h2>
         <ul class="footer-links">
           <li><a href="#about">من نحن</a></li>
+          <li><a href="#partners">الشراكات</a></li>
           <li><a href="#team">الفريق القيادي</a></li>
           <li><a href="#join">الانضمام</a></li>
         </ul>

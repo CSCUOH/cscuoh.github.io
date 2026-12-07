@@ -152,6 +152,89 @@
     grid.replaceChildren(frag);
   }
 
+  function isExpired(dateStr) {
+    if (typeof dateStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+    // ينتهي العرض بنهاية اليوم المحدد
+    return Date.now() > new Date(dateStr + "T23:59:59").getTime();
+  }
+
+  function renderPartners(partners, links) {
+    var list = document.getElementById("partners-list");
+    if (!list || !Array.isArray(partners)) return;
+    var discord = links ? safeUrl(links.discord, false) : null;
+    var frag = document.createDocumentFragment();
+
+    partners.forEach(function (p) {
+      if (!p || !p.name) return;
+      var card = el("article", "partner card");
+
+      // الشعار
+      var logoBox = el("div", "partner-logo");
+      var logoSrc = typeof p.logo === "string" && /^assets\/[\w\-\/.]+$/.test(p.logo) ? p.logo : null;
+      if (logoSrc) {
+        var img = document.createElement("img");
+        img.src = logoSrc;
+        img.alt = "شعار " + p.name;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.width = 170;
+        img.height = 71;
+        logoBox.appendChild(img);
+      } else {
+        var fallback = el("span", "partner-logo-text", p.name);
+        fallback.setAttribute("dir", "ltr");
+        logoBox.appendChild(fallback);
+      }
+      card.appendChild(logoBox);
+
+      // التعريف
+      var body = el("div", "partner-body");
+      if (p.type) body.appendChild(el("span", "partner-type", p.type));
+      var h3 = el("h3", "partner-name", p.name);
+      h3.setAttribute("dir", "ltr");
+      body.appendChild(h3);
+      if (p.description) body.appendChild(el("p", "partner-desc", p.description));
+      card.appendChild(body);
+
+      // العرض (يختفي تلقائيًا بعد تاريخ expires)
+      var o = p.offer;
+      if (o && !isExpired(o.expires)) {
+        var offer = el("div", "partner-offer");
+        if (o.title) offer.appendChild(el("p", "offer-title", o.title));
+        if (Array.isArray(o.items) && o.items.length) {
+          var ul = el("ul", "offer-items");
+          o.items.forEach(function (it) { ul.appendChild(el("li", null, it)); });
+          offer.appendChild(ul);
+        }
+        if (o.price) {
+          var price = el("p", "offer-price");
+          var amount = el("span", "offer-amount mono", o.price);
+          amount.setAttribute("dir", "ltr");
+          price.appendChild(amount);
+          if (o.priceLabel) price.appendChild(el("span", "offer-price-label", o.priceLabel));
+          offer.appendChild(price);
+        }
+        var url = safeUrl(o.url, false);
+        var a = el("a", "btn btn-red");
+        a.target = "_blank";
+        if (url) {
+          a.href = url;
+          a.rel = "sponsored noopener noreferrer";
+          a.textContent = o.cta || "استفد من العرض";
+        } else if (discord) {
+          // لا يوجد رابط للعرض بعد: نوجّه للتواصل عبر Discord
+          a.href = discord;
+          a.rel = "noopener noreferrer";
+          a.textContent = "تواصل معنا للاستفادة";
+        }
+        if (a.href) offer.appendChild(a);
+        card.appendChild(offer);
+      }
+      frag.appendChild(card);
+    });
+    list.replaceChildren(frag);
+  }
+
   function renderSocial(social) {
     var list = document.getElementById("social-list");
     if (!list || !Array.isArray(social)) return;
@@ -213,6 +296,7 @@
       .then(function (data) {
         renderLinks(data.links);
         renderStatsText(data.stats);
+        renderPartners(data.partners, data.links);
         renderTeam(data);
         renderSocial(data.social);
         initCounters(data.stats);
